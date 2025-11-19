@@ -90,7 +90,6 @@ class App(ctk.CTk):
     def set_progress(self, fraction):
         self.progress.set(fraction)
 
-    # ---------- actions ----------
     def auth_spotify(self):
         def _auth():
             try:

@@ -6,10 +6,6 @@ from googleapiclient.discovery import build
 SCOPES = ["https://www.googleapis.com/auth/youtube"]
 
 def get_youtube_service():
-    """
-    Runs installed app flow, opens browser and returns a googleapiclient service object.
-    Requires client_secret.json (downloaded from Google Cloud Console).
-    """
     if not os.path.exists("client_secret.json"):
         raise FileNotFoundError("client_secret.json not found in project folder. Download from Google Cloud Console and place it here.")
 
@@ -28,9 +24,6 @@ def create_playlist(service, title, description="Imported from Spotify", privacy
     return res["id"]
 
 def search_video(service, query, max_results=3):
-    """
-    Search and return best matching videoId or None
-    """
     res = service.search().list(part="snippet", q=query, maxResults=max_results, type="video").execute()
     items = res.get("items", [])
     if not items:

@@ -3,7 +3,6 @@ from spotipy import Spotify
 from spotipy.oauth2 import SpotifyPKCE
 import time
 
-# Put your Spotify client id here
 SPOTIFY_CLIENT_ID = "7afb877681104b2b8d91af45b9832857"
 
 SCOPES = "playlist-read-private playlist-read-collaborative"
@@ -16,14 +15,12 @@ def get_spotify_client():
     sp_oauth = SpotifyPKCE(
         client_id=SPOTIFY_CLIENT_ID,
         redirect_uri= "http://127.0.0.1:8080/callback",
-   # PKCE flow uses this but no dashboard change required
+
         scope=SCOPES,
         open_browser=True
     )
 
-    # get_access_token may open browser and block until auth completed
     token_info = sp_oauth.get_access_token()
-    # token_info may be dict or string depending on spotipy version
     if isinstance(token_info, dict):
         access_token = token_info.get("access_token")
     else:

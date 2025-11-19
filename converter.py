@@ -1,13 +1,7 @@
 # converter.py
 import time
 from youtube_auth import search_video, add_video_to_playlist, create_playlist
-
 def transfer_playlist(sp_tracks, yt_service, yt_playlist_title, progress_callback=None):
-    """
-    sp_tracks: list of dicts with keys 'title', 'artists', 'duration_ms'
-    yt_service: authenticated YouTube service
-    progress_callback(percent:int, message:str) - optional
-    """
     if progress_callback:
         progress_callback(0, "Creating YouTube playlist...")
     playlist_id = create_playlist(yt_service, yt_playlist_title)
