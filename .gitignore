@@ -1,0 +1,6 @@
+client_secret.json
+headers_auth.json
+__pycache__/
+*.pyc
+.env
+.venv/
